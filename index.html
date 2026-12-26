@@ -1,63 +1,78 @@
-<html lang="en">
+<!doctype html>
+<html lang="vi">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hackato</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f1e8" />
+    <meta name="description" content="Một tấm thiệp nhỏ gửi lời tri ân đến những người thầy, người cô." />
+    <title>Gửi người lái đò · 20.11</title>
     <link rel="shortcut icon" type="image/x-icon" href="./images/trickgilr.jpg" />
     <link rel="stylesheet" href="canvas.css" />
     <link rel="stylesheet" href="present.css" />
     <link rel="stylesheet" href="card.css" />
     <link rel="stylesheet" href="index.css" />
-    <script src="jquery.js"></script>
   </head>
   <body>
-    <div class="parent">
-      <canvas id="canvas"></canvas>
-      <section class="above-fold">
-        <div class="wrap-present">
-          <div class="present-box" id="present">
-            <div class="present">
-              <div class="img-wrap" id="present-image"></div>
-            </div>
-            <div class="side front"></div>
-            <div class="side back"></div>
-            <div class="side left"></div>
-            <div class="side right"></div>
-            <div class="side top">
-              <span class="to">
-                <span class="name" id="nametag"> </span>
-              </span>
-            </div>
-            <div class="side bottom"></div>
-          </div>
+    <canvas id="canvas" aria-hidden="true"></canvas>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Thiệp 20 tháng 11">
+          <span class="brand-mark">✳</span>
+          <span>một lời tri ân</span>
+        </a>
+        <span class="date-pill"><span class="status-dot"></span> 20 tháng 11</span>
+      </header>
+
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span>✦</span> Ngày Nhà giáo Việt Nam</p>
+          <h1 id="hero-title">Gửi người<br /><em>lái đò</em> tận tâm.</h1>
+          <p class="intro">Có những bài học theo ta suốt đời. Hôm nay, xin gửi đến thầy cô một món quà nhỏ cùng lời cảm ơn thật lớn.</p>
+          <div class="hero-note"><span class="note-line"></span><span>Một tấm thiệp nhỏ, từ tấm lòng lớn</span></div>
         </div>
-        <p class="info-text">Click to Open</p>
+
+        <div class="gift-scene" aria-label="Hộp quà 3D. Chạm hoặc nhấn để mở thiệp">
+          <div class="scene-glow"></div>
+          <div class="gift-shadow"></div>
+          <div class="wrap-present">
+            <div class="present-box" id="present" role="button" tabindex="0" aria-label="Mở hộp quà">
+              <div class="present"><div class="img-wrap" id="present-image"></div></div>
+              <div class="side front"></div>
+              <div class="side back"></div>
+              <div class="side left"></div>
+              <div class="side right"></div>
+              <div class="side top"><span class="to"><span class="name" id="nametag"></span></span></div>
+              <div class="side bottom"></div>
+              <span class="gift-ribbon ribbon-front"></span>
+              <span class="gift-ribbon ribbon-top"></span>
+              <span class="gift-bow">✿</span>
+            </div>
+          </div>
+          <div class="gift-caption"><span class="sparkle">✧</span><span class="info-text">Chạm vào món quà để mở</span><span class="sparkle">✧</span></div>
+          <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span>
+        </div>
       </section>
 
-      <div id="card">
-        <h4 class="title-card">💘little coder💘</h4>
+      <footer class="footer"><span>Với lòng biết ơn và thương mến</span><span class="footer-heart">♥</span><span>20 · 11 · 2026</span></footer>
+    </main>
 
-        <img
-          src="images/nhagiaoVN.jpg"
-          class="honey"
-        />
+    <section id="card" class="greeting-card" role="dialog" aria-modal="true" aria-labelledby="card-title" aria-hidden="true">
+      <button class="card-close" type="button" aria-label="Đóng thiệp">×</button>
+      <div class="card-art"><img src="images/nhagiaoVN.jpg" class="honey" alt="Hình ảnh tri ân thầy cô" /></div>
+      <p class="card-kicker">DÀNH TẶNG THẦY CÔ</p>
+      <h2 id="card-title" class="title-card"></h2>
+      <div class="card-divider"><span>✦</span></div>
+      <p class="content-card"></p>
+      <p class="card-signature">Thân thương, <span>♥</span></p>
+    </section>
 
-        <h4 class="content-card">
-          Nhân Ngày Nhà giáo Việt Nam 20-11, 
-          xin chúc cho tất cả các thầy cô giáo trên mọi miền đất nước sức khỏe, 
-          hạnh phúc và thật thành công trong sự nghiệp trồng người.
-        </h4>
-      </div>
-    </div>
-    <audio autoplay loop  id="playAudio">
-      <source src="nhacnen.mp3">
-    </audio>
+    <button class="music-toggle" id="musicToggle" type="button" aria-label="Bật nhạc nền" aria-pressed="false">
+      <span class="music-icon">♫</span><span class="music-label">Bật nhạc</span>
+    </button>
+    <audio loop id="playAudio" preload="none"><source src="nhacnen.mp3" type="audio/mpeg" /></audio>
+
+    <script src="config.js"></script>
+    <script src="canvas.js"></script>
+    <script src="present.js"></script>
   </body>
-  <script src="config.js"></script>
-  <script src="canvas.js"></script>
-  <script src="present.js"></script>
-  <script>
-    
-  </script>
 </html>
