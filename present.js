@@ -1,50 +1,66 @@
-// Cần hỗ trợ hãy liên hệ: 
-// Mr-Nam https://bit.ly/m/hackato
+(() => {
+  const gift = document.getElementById("present");
+  const card = document.getElementById("card");
+  const scrim = document.getElementById("modalScrim");
+  const audio = document.getElementById("playAudio");
+  const musicButton = document.getElementById("musicToggle");
+  const closeButton = card.querySelector(".modal-close");
 
+  document.getElementById("nametag").textContent = nameGirl || "Thầy Cô";
+  document.querySelector(".modal-recipient span").textContent = nameGirl || "Thầy Cô";
+  document.querySelector(".title-card").textContent = titleCard || "Tặng người lái đò";
+  document.querySelector(".content-card").textContent = contentCard || "Cảm ơn thầy cô vì tất cả những điều tốt đẹp đã trao cho tụi em.";
+  document.querySelector(".honey").src = giftImage || "images/nhagiaoVN.jpg";
 
-var to = nameGirl;
-var gift_url = giftUrl;
-var gift_image_url = giftImage || giftImageBase64;
-
-var nametag = document.getElementById("nametag");
-var present = document.getElementById("present");
-var presentImage = document.getElementById("present-image");
-
-function init() {
-  var graphElem = document.querySelector('.present-box > .side.top .to');
-  graphElem.setAttribute('data-before', eventName);
-  document.querySelector('#card .title-card').innerHTML = `💘${titleCard}💘`;
-  document.querySelector('#card .content-card').innerHTML = `${contentCard}`;
-  document.querySelector('#card .honey').setAttribute('src', `${giftImage}`);
-
-  var _giftLink, 
-      _giftImg;
-  
-  if (gift_url) {
-    _giftLink = document.createElement("a");
-    _giftLink.href = gift_url;
-    _giftLink.target = "_blank";
-    presentImage.appendChild(_giftLink);
+  function openCard() {
+    gift.classList.add("is-open");
+    gift.setAttribute("aria-expanded", "true");
+    document.getElementById("giftHint").textContent = "Bất ngờ đã mở — chúc thầy cô một ngày thật vui ✨";
+    card.classList.add("card-show");
+    card.setAttribute("aria-hidden", "false");
+    scrim.classList.add("active");
+    closeButton.focus({preventScroll:true});
   }
-  
-  if (gift_image_url) {
-    _giftImg = document.createElement("img");
-    _giftImg.src = gift_image_url;
-    if(_giftLink) {
-      _giftLink.appendChild(_giftImg);
+  function closeCard() {
+    card.classList.remove("card-show");
+    card.setAttribute("aria-hidden", "true");
+    scrim.classList.remove("active");
+    gift.classList.remove("is-open");
+    gift.setAttribute("aria-expanded", "false");
+    gift.focus({preventScroll:true});
+  }
+  gift.addEventListener("click", openCard);
+  gift.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openCard(); }
+  });
+  document.getElementById("openCardText").addEventListener("click", openCard);
+  closeButton.addEventListener("click", closeCard);
+  scrim.addEventListener("click", closeCard);
+  document.addEventListener("keydown", event => { if (event.key === "Escape" && card.classList.contains("card-show")) closeCard(); });
+
+  musicButton.addEventListener("click", async () => {
+    if (audio.paused) {
+      try {
+        await audio.play();
+        musicButton.classList.add("is-playing");
+        musicButton.setAttribute("aria-label", "Tắt nhạc nền");
+        musicButton.setAttribute("aria-pressed", "true");
+        document.getElementById("musicLabel").textContent = "Đang phát";
+      } catch (_) {
+        document.getElementById("musicLabel").textContent = "Thử lại";
+      }
     } else {
-      presentImage.appendChild(_giftImg);
+      audio.pause();
+      musicButton.classList.remove("is-playing");
+      musicButton.setAttribute("aria-label", "Bật nhạc nền");
+      musicButton.setAttribute("aria-pressed", "false");
+      document.getElementById("musicLabel").textContent = "Âm thanh";
     }
-  }
-    
-  present.addEventListener("click", function(e){
-    present.classList.toggle("open");
-    document.getElementById('card').classList.add('card-show');
-  }, false);
-  
-  
-  
-  nametag.innerText = to;
-}
-
-init();
+  });
+  audio.addEventListener("ended", () => {
+    musicButton.classList.remove("is-playing");
+    musicButton.setAttribute("aria-label", "Bật nhạc nền");
+    musicButton.setAttribute("aria-pressed", "false");
+    document.getElementById("musicLabel").textContent = "Âm thanh";
+  });
+})();
