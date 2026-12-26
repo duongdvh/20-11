@@ -1,43 +1,18 @@
-#card {
-    margin: 8%;
-    position: absolute;
-    height: auto;
-    width: 350px;
-    border-radius: 10px;
-    background-color: white;
-    background-image: url("https://image.freepik.com/free-vector/open-gift-box-with-heart-shape-confetti-burst-explosion-3d-valentines-day-romantic-gift_165143-438.jpg");
-    background-size: 50vh, 70vh;
-    box-shadow: 0px 0px 20px red;
-    transform: rotate(5deg);
-    top: 0px;
-    opacity: 0;
-    left: -200%;
-}
-
-.honey {
-    margin: auto;
-    padding: 5%;
-    display: block;
-    border-radius: 50%;
-    box-shadow: 0 4px 8px 0 red;
-    width: 100px;
-    height: 100px;
-    object-fit: cover;
-}
-
-h4 {
-    text-align: center;
-    -webkit-text-fill-color: rgba(0, 200, 200, 0.1);
-    -webkit-background-clip: text;
-    background-image: url("https://i.pinimg.com/originals/20/21/7f/20217f7fa2c9701b8128d8fb153a4db9.gif");
-    font-family: 'Allura', cursive;
-    padding: -2%;
-    font-size: 19px;
-    overflow: hidden;
-}
-
-.card-show{
-    opacity: 1 !important;
-    left: 0 !important;
-    transition: all 2s;
-}
+.greeting-card{position:fixed;z-index:10;left:50%;top:50%;width:min(430px,calc(100vw - 34px));max-height:min(700px,calc(100svh - 34px));overflow:auto;transform:translate(-50%,-46%) scale(.94);padding:37px 42px 30px;background:#fffdf8;border:1px solid #d9c9a9;border-radius:5px;box-shadow:0 25px 100px #30211738,0 3px 10px #30211712;text-align:center;opacity:0;visibility:hidden;transition:opacity .38s ease,transform .5s cubic-bezier(.18,.8,.25,1),visibility .38s}
+.greeting-card:before{content:"";position:absolute;inset:8px;border:1px solid #d9c9a955;pointer-events:none}
+.greeting-card.card-show{opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1)}
+body.card-open:after{content:"";position:fixed;z-index:8;inset:0;background:#29271f65;backdrop-filter:blur(4px);animation:veilIn .35s}
+.card-close{position:absolute;z-index:2;right:17px;top:13px;width:31px;height:31px;border:0;border-radius:50%;background:#f4eee2;color:#777;font-size:23px;line-height:1;cursor:pointer;transition:transform .2s,background .2s}
+.card-close:hover{transform:rotate(90deg);background:#ece1cf}
+.card-art{width:105px;height:105px;margin:0 auto 19px;padding:5px;border:1px solid #d2b979;border-radius:50%;background:#fffaf0}
+.honey{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
+.card-kicker{margin:0 0 10px;color:#a58348;font-size:9px;font-weight:700;letter-spacing:.19em}
+.title-card{font:600 clamp(25px,6vw,32px)/1.2 'Playfair Display',Georgia,serif;color:#34372f;margin:0}
+.card-divider{display:flex;align-items:center;justify-content:center;gap:9px;color:#c49a57;margin:17px 0}
+.card-divider:before,.card-divider:after{content:"";width:42px;height:1px;background:#ddcfb4}
+.content-card{font:400 14px/1.85 'DM Sans',sans-serif;color:#6e6e63;margin:0}
+.card-signature{margin:22px 0 0;color:#929083;font:italic 13px 'Playfair Display',Georgia,serif}
+.card-signature span{color:#b94436;font-style:normal}
+@keyframes veilIn{from{opacity:0}to{opacity:1}}
+@media(max-width:480px){.greeting-card{padding:32px 27px 25px}.card-art{width:90px;height:90px;margin-bottom:15px}.content-card{font-size:13px;line-height:1.75}.card-divider{margin:13px 0}.card-signature{margin-top:16px}}
+@media(prefers-reduced-motion:reduce){.greeting-card{transition:none}}
