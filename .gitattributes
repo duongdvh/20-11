@@ -1,0 +1,3 @@
+# Keep first-party source files visible in GitHub language statistics.
+*.css -linguist-generated -linguist-vendored
+*.js -linguist-generated -linguist-vendored
