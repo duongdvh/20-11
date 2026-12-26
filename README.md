@@ -1,57 +1,26 @@
-# 20-11 · Thiệp chúc mừng Ngày Nhà giáo Việt Nam
+# 20.11 · Gieo mầm
 
-**Website:** [Mở thiệp 20-11](https://duongdvh.github.io/20-11/)
-
-<details open>
-<summary><strong>🇻🇳 VN · Hướng dẫn tiếng Việt</strong></summary>
+**Website:** [Mở thiệp 20.11](https://duongdvh.github.io/20-11/)
 
 ## Giới thiệu
 
-Thiệp chúc mừng Ngày Nhà giáo Việt Nam 20-11 với lời chúc, hình ảnh và hiệu ứng trình chiếu.
+Một tấm thiệp số tri ân thầy cô, được thiết kế như một trải nghiệm tương tác: giao diện đêm công nghệ, hộp quà 3D, lời nhắn cá nhân và âm thanh tùy chọn. Bố cục hoạt động trên điện thoại và máy tính.
 
 ## Cách sử dụng
 
-Mở [website](https://duongdvh.github.io/20-11/) hoặc mở `index.html` trong trình duyệt. Không cần cài đặt.
+Mở website rồi chạm vào hộp quà hoặc chọn **Mở lời nhắn**. Có thể dùng phím Enter hoặc Space khi hộp quà đang được chọn. Nhạc nền chỉ phát sau khi người xem bật.
 
-## Chỉnh nội dung thiệp
+## Chỉnh lời chúc
 
 Sửa các giá trị trong `config.js`:
 
 - `nameGirl`: tên người nhận.
-- `eventName`: dòng tiêu đề sự kiện.
-- `titleCard` và `contentCard`: tiêu đề và lời chúc.
-- `giftImage`: đường dẫn ảnh thiệp, mặc định là `images/nhagiaoVN.jpg`.
-- `giftUrl`: liên kết được dùng trong thiệp.
+- `eventName`: tên sự kiện hiển thị trên quà.
+- `titleCard` và `contentCard`: tiêu đề và nội dung lời chúc.
+- `giftImage`: đường dẫn hình ảnh.
 
-Các tệp CSS/JS và thư mục `images/` chứa giao diện, hiệu ứng và hình ảnh.
+Ảnh nằm trong `images/`; nhạc nền là `nhacnen.mp3`. Giao diện nằm trong `index.css`, hộp quà và tương tác trong `present.js`, hiệu ứng nền nhẹ trong `canvas.js`.
 
-</details>
-
-<details>
-<summary><strong>🇬🇧 EN · English guide</strong></summary>
-
-## About
-
-A Vietnamese Teachers' Day greeting card with a message, images, and presentation effects.
-
-## Use
-
-Open the [website](https://duongdvh.github.io/20-11/) or open `index.html` in a browser. No installation is required.
-
-## Edit the card
-
-Update values in `config.js`:
-
-- `nameGirl`: recipient name.
-- `eventName`: event heading.
-- `titleCard` and `contentCard`: card title and greeting.
-- `giftImage`: image path, set to `images/nhagiaoVN.jpg` by default.
-- `giftUrl`: link used by the card.
-
-The CSS/JS files and `images/` folder contain the styling, effects, and images.
-
-</details>
-
-## Công nghệ / Built with
+## Built with
 
 HTML, CSS và JavaScript.
