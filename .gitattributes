@@ -1,3 +1,7 @@
-# Keep first-party source files visible in GitHub language statistics.
+# Keep first-party CSS visible in GitHub language statistics.
 *.css -linguist-generated -linguist-vendored
-*.js -linguist-generated -linguist-vendored
+
+# Keep first-party JavaScript visible; jquery.js remains vendored.
+canvas.js -linguist-generated -linguist-vendored
+config.js -linguist-generated -linguist-vendored
+present.js -linguist-generated -linguist-vendored
