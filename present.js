@@ -1,50 +1,80 @@
-// Cần hỗ trợ hãy liên hệ: 
-// Mr-Nam https://bit.ly/m/hackato
+(() => {
+  const present = document.getElementById('present');
+  const card = document.getElementById('card');
+  const audio = document.getElementById('playAudio');
+  const musicToggle = document.getElementById('musicToggle');
+  const closeButton = card?.querySelector('.card-close');
+  const boxLabel = present?.querySelector('.info-text');
+  if (!present || !card) return;
 
+  const recipient = typeof nameGirl !== 'undefined' ? nameGirl : 'Thầy Cô';
+  const event = typeof eventName !== 'undefined' ? eventName : 'Chúc mừng 20-11';
+  const title = typeof titleCard !== 'undefined' ? titleCard : 'Tặng người lái đò';
+  const message = typeof contentCard !== 'undefined' ? contentCard : 'Kính chúc thầy cô luôn mạnh khỏe, hạnh phúc và giữ mãi ngọn lửa yêu nghề.';
+  const image = typeof giftImage !== 'undefined' ? giftImage : 'images/nhagiaoVN.jpg';
+  const link = typeof giftUrl !== 'undefined' ? giftUrl : '';
 
-var to = nameGirl;
-var gift_url = giftUrl;
-var gift_image_url = giftImage || giftImageBase64;
-
-var nametag = document.getElementById("nametag");
-var present = document.getElementById("present");
-var presentImage = document.getElementById("present-image");
-
-function init() {
-  var graphElem = document.querySelector('.present-box > .side.top .to');
-  graphElem.setAttribute('data-before', eventName);
-  document.querySelector('#card .title-card').innerHTML = `💘${titleCard}💘`;
-  document.querySelector('#card .content-card').innerHTML = `${contentCard}`;
-  document.querySelector('#card .honey').setAttribute('src', `${giftImage}`);
-
-  var _giftLink, 
-      _giftImg;
-  
-  if (gift_url) {
-    _giftLink = document.createElement("a");
-    _giftLink.href = gift_url;
-    _giftLink.target = "_blank";
-    presentImage.appendChild(_giftLink);
+  document.querySelector('.present-box .to')?.setAttribute('data-before', event);
+  document.getElementById('nametag').textContent = recipient;
+  card.querySelector('.title-card').textContent = title;
+  card.querySelector('.content-card').textContent = message;
+  card.querySelector('.honey').src = image;
+  card.querySelector('.honey').alt = title;
+  const imageWrap = document.getElementById('present-image');
+  if (link) {
+    const anchor = document.createElement('a');
+    anchor.href = link; anchor.target = '_blank'; anchor.rel = 'noopener noreferrer';
+    imageWrap.appendChild(anchor);
+    const img = document.createElement('img'); img.src = image; img.alt = title;
+    anchor.appendChild(img);
+  } else {
+    const img = document.createElement('img'); img.src = image; img.alt = title;
+    imageWrap.appendChild(img);
   }
-  
-  if (gift_image_url) {
-    _giftImg = document.createElement("img");
-    _giftImg.src = gift_image_url;
-    if(_giftLink) {
-      _giftLink.appendChild(_giftImg);
+
+  function openCard() {
+    present.classList.add('open');
+    card.classList.add('card-show');
+    card.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('card-open');
+    present.setAttribute('aria-expanded', 'true');
+    if (boxLabel) boxLabel.textContent = 'Món quà dành tặng thầy cô';
+    closeButton?.focus({preventScroll:true});
+  }
+  function closeCard() {
+    card.classList.remove('card-show');
+    card.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('card-open');
+    present.classList.remove('open');
+    present.setAttribute('aria-expanded', 'false');
+    present.focus({preventScroll:true});
+  }
+  present.setAttribute('aria-expanded', 'false');
+  present.addEventListener('click', openCard);
+  present.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCard(); }
+  });
+  closeButton?.addEventListener('click', closeCard);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && card.classList.contains('card-show')) closeCard(); });
+  card.addEventListener('click', e => { if (e.target === card) closeCard(); });
+
+  musicToggle?.addEventListener('click', async () => {
+    if (audio.paused) {
+      try {
+        await audio.play();
+        musicToggle.classList.add('is-playing');
+        musicToggle.setAttribute('aria-label', 'Tắt nhạc nền');
+        musicToggle.setAttribute('aria-pressed', 'true');
+        musicToggle.querySelector('.music-label').textContent = 'Tắt nhạc';
+      } catch (_) {
+        musicToggle.querySelector('.music-label').textContent = 'Thử lại';
+      }
     } else {
-      presentImage.appendChild(_giftImg);
+      audio.pause();
+      musicToggle.classList.remove('is-playing');
+      musicToggle.setAttribute('aria-label', 'Bật nhạc nền');
+      musicToggle.setAttribute('aria-pressed', 'false');
+      musicToggle.querySelector('.music-label').textContent = 'Bật nhạc';
     }
-  }
-    
-  present.addEventListener("click", function(e){
-    present.classList.toggle("open");
-    document.getElementById('card').classList.add('card-show');
-  }, false);
-  
-  
-  
-  nametag.innerText = to;
-}
-
-init();
+  });
+})();
