@@ -1,6 +1,6 @@
-# 20.11 · Gieo mầm
+# NhaGiaoVN · Thiệp tri ân Ngày Nhà giáo Việt Nam 20/11
 
-**Website:** [Mở thiệp 20.11](https://duongdvh.github.io/20-11/)
+**Website (sau khi cập nhật GitHub Pages):** [Mở thiệp 20.11](https://duongdvh.github.io/NhaGiaoVN/)
 
 ## Giới thiệu
 
