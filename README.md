@@ -1,4 +1,19 @@
+<p align="right"><a href="./README.md"><img alt="Tiếng Việt" src="https://img.shields.io/badge/VN-Ti%E1%BA%BFng%20Vi%E1%BB%87t-138c78?style=for-the-badge"></a> <a href="./README.en.md"><img alt="English" src="https://img.shields.io/badge/EN-English-355d91?style=for-the-badge"></a></p>
+
 # NhaGiaoVN · Thiệp tri ân Ngày Nhà giáo Việt Nam 20/11
+<p align="center"><strong>Thiệp tri ân 20/11 với hộp quà 3D và lời nhắn cá nhân.</strong></p>
+<p align="center">[Mở ứng dụng / Bản phát hành](https://duongdvh.github.io/NhaGiaoVN/) · [GitHub](https://github.com/duongdvh/NhaGiaoVN)</p>
+<p align="center"><img src="images/nhagiaoVN.jpg" width="880" alt="NhaGiaoVN"></p>
+<p align="center"><sub>Hình ảnh đã có trong repository.</sub></p>
+
+| Điểm nổi bật | Nội dung |
+|---|---|
+| 01 | Hộp quà 3D |
+| 02 | Lời chúc chỉnh trong config.js |
+| 03 | Nhạc nền tùy chọn |
+
+---
+
 
 **Website (sau khi cập nhật GitHub Pages):** [Mở thiệp 20.11](https://duongdvh.github.io/NhaGiaoVN/)
 
