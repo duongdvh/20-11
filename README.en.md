@@ -26,3 +26,37 @@ Interactive Teachers' Day card with 3D gift box and personal wishes.
 ## Getting started
 
 Open [the application or release page](https://duongdvh.github.io/NhaGiaoVN/). Read [the Vietnamese documentation](README.md) for setup, usage and important notes.
+
+
+---
+
+## Overview
+
+NhaGiaoVN is an interactive greeting card celebrating Vietnamese Teachers' Day (November 20). It combines a tech-inspired night scene, a 3D gift box, a personal message and optional audio. The design is intended for desktop and mobile browsers.
+
+## How to use
+
+Open [the card](https://duongdvh.github.io/NhaGiaoVN/), touch or click the gift box, or choose **Mở lời nhắn** (Open message). Keyboard users can focus the gift box and activate it with Enter or Space. Background music starts only when the viewer enables it.
+
+## Customize the greeting
+
+Edit `config.js`:
+
+| Variable | Purpose |
+|---|---|
+| `nameGirl` | Recipient name |
+| `eventName` | Event text displayed on the gift |
+| `titleCard` | Greeting title |
+| `contentCard` | Personal message |
+| `giftImage` | Path to a displayed image |
+
+Project assets are in `images/`, and the optional music file is `nhacnen.mp3`. Main styles are in `index.css`; gift behavior is in `present.js`, and background effects are in `canvas.js`.
+
+## Technology and deployment
+
+Built with HTML, CSS and JavaScript. The website is published through GitHub Pages; test modifications locally and verify the case-sensitive paths before pushing.
+
+## Privacy and assets
+
+Review your message and recipient name before publishing, because the static website content is visible to anyone who visits it. Only use audio and imagery that you have the right to publish.
+
