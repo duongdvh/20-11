@@ -1,62 +1,100 @@
-<p align="right"><a href="./README.md"><img alt="Tiếng Việt" src="https://img.shields.io/badge/VN-Ti%E1%BA%BFng%20Vi%E1%BB%87t-138c78?style=for-the-badge"></a> <a href="./README.en.md"><img alt="English" src="https://img.shields.io/badge/EN-English-355d91?style=for-the-badge"></a></p>
+<div align="right">
+  <a href="README.md"><img src="https://img.shields.io/badge/Tiếng_Việt-red" alt="Tiếng Việt"></a>
+  <a href="README.en.md"><img src="https://img.shields.io/badge/English-blue" alt="English"></a>
+</div>
 
-# NhaGiaoVN
-<p align="center"><strong>Interactive Teachers' Day card with 3D gift box and personal wishes.</strong></p>
-<p align="center">[Open application / release](https://duongdvh.github.io/NhaGiaoVN/) · [GitHub](https://github.com/duongdvh/NhaGiaoVN)</p>
-<p align="center"><img src="images/nhagiaoVN.jpg" width="880" alt="NhaGiaoVN"></p>
-<p align="center"><sub>Existing project image.</sub></p>
+# NhaGiaoVN · 20/11
 
-| Highlight | Details |
-|---|---|
-| 01 | 3D gift box |
-| 02 | Editable message in config.js |
-| 03 | Optional background music |
-
----
+Interactive Vietnamese Teachers’ Day greeting card with a 3D gift box.
 
 
-Interactive Teachers' Day card with 3D gift box and personal wishes.
+## Demo
+
+<p align="center"><img src="images/nhagiaoVN.jpg" width="880" alt="NhaGiaoVN · 20/11"></p>
+
+Existing project image.
+
+[Open demo / view releases](https://duongdvh.github.io/NhaGiaoVN/)
+
+## Table of contents
+
+- [Introduction](#introduction)
+- [Features](#features)
+- [Technology](#technology)
+- [System requirements and installation](#system-requirements-and-installation)
+- [Usage](#usage)
+- [Configuration](#configuration)
+- [Directory structure](#directory-structure)
+- [Testing](#testing)
+- [Roadmap](#roadmap)
+- [Contributing](#contributing)
+- [FAQ](#faq)
+- [License and contact](#license-and-contact)
+
+## Introduction
+
+A digital card for students and anyone wishing to thank their teachers.
 
 ## Features
 
-- 3D gift box
-- Editable message in config.js
-- Optional background music
+- 3D gift box and Canvas background.
+- Custom greeting and image.
+- Optional audio activated by the viewer; keyboard and touch interaction.
 
-## Getting started
+## Technology
 
-Open [the application or release page](https://duongdvh.github.io/NhaGiaoVN/). Read [the Vietnamese documentation](README.md) for setup, usage and important notes.
+HTML, CSS, JavaScript, Canvas.
 
+## System requirements and installation
 
----
+Requires a modern browser; no npm or build. For a local HTTP preview, install Git and Python 3, then run:
 
-## Overview
+```bash
+git clone https://github.com/duongdvh/NhaGiaoVN.git
+cd NhaGiaoVN
+python -m http.server 8080
+```
 
-NhaGiaoVN is an interactive greeting card celebrating Vietnamese Teachers' Day (November 20). It combines a tech-inspired night scene, a 3D gift box, a personal message and optional audio. The design is intended for desktop and mobile browsers.
+Open http://localhost:8080/. On Windows, use `py -m http.server 8080` if needed.
 
-## How to use
+## Usage
 
-Open [the card](https://duongdvh.github.io/NhaGiaoVN/), touch or click the gift box, or choose **Mở lời nhắn** (Open message). Keyboard users can focus the gift box and activate it with Enter or Space. Background music starts only when the viewer enables it.
+Click the gift box or **Open message**. Use Enter/Space when focused; enable music if desired.
 
-## Customize the greeting
+## Configuration
 
-Edit `config.js`:
+Edit `nameGirl`, `eventName`, `titleCard`, `contentCard`, `giftImage` in `config.js`. The `docs/` copy has its own `docs/config.js`; edit the deployed version. Use authorized images/audio only.
 
-| Variable | Purpose |
-|---|---|
-| `nameGirl` | Recipient name |
-| `eventName` | Event text displayed on the gift |
-| `titleCard` | Greeting title |
-| `contentCard` | Personal message |
-| `giftImage` | Path to a displayed image |
+## Directory structure
 
-Project assets are in `images/`, and the optional music file is `nhacnen.mp3`. Main styles are in `index.css`; gift behavior is in `present.js`, and background effects are in `canvas.js`.
+- `index.html`
+- `config.js`
+- `present.js`
+- `canvas.js`
+- `index.css`
+- `images/`
+- `docs/`
 
-## Technology and deployment
+## Testing
 
-Built with HTML, CSS and JavaScript. The website is published through GitHub Pages; test modifications locally and verify the case-sensitive paths before pushing.
+Open the UI on desktop and mobile, exercise the primary flow, inspect console and asset paths.
 
-## Privacy and assets
+## Roadmap
 
-Review your message and recipient name before publishing, because the static website content is visible to anyone who visits it. Only use audio and imagery that you have the right to publish.
+[CẦN BỔ SUNG] — official roadmap not confirmed.
 
+## Contributing
+
+Dedicated `CONTRIBUTING.md`: [CẦN BỔ SUNG]. Open an issue or PR, keep the scope focused, verify changes and do not commit tokens or private data.
+
+## FAQ
+
+**Are greetings private?** No; static content is public. Audio may require interaction.
+
+## License and contact
+
+See the terms and scope in the [existing LICENSE](LICENSE). This documentation does not modify licensing or asset rights.
+
+Repository owner / contact: [@duongdvh](https://github.com/duongdvh). Report issues via [Issues](https://github.com/duongdvh/NhaGiaoVN/issues).
+
+**Detailed documentation before standardization:** [README.en.md](https://github.com/duongdvh/NhaGiaoVN/blob/c5f3b7786079ddaa4d52ae6af6e3a2106228d838/README.en.md). Retained for advanced instructions and prior conventions; recheck against current source.
