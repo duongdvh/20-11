@@ -16,21 +16,6 @@ Hình ảnh có sẵn của dự án.
 
 [Mở demo / xem bản phát hành](https://duongdvh.github.io/NhaGiaoVN/)
 
-## Mục lục
-
-- [Giới thiệu](#giới-thiệu)
-- [Tính năng chính](#tính-năng-chính)
-- [Công nghệ sử dụng](#công-nghệ-sử-dụng)
-- [Yêu cầu hệ thống và cài đặt](#yêu-cầu-hệ-thống-và-cài-đặt)
-- [Cách dùng](#cách-dùng)
-- [Cấu hình và biến môi trường](#cấu-hình-và-biến-môi-trường)
-- [Cấu trúc thư mục](#cấu-trúc-thư-mục)
-- [Kiểm thử](#kiểm-thử)
-- [Lộ trình](#lộ-trình)
-- [Đóng góp](#đóng-góp)
-- [Câu hỏi thường gặp](#câu-hỏi-thường-gặp)
-- [Giấy phép và liên hệ](#giấy-phép-và-liên-hệ)
-
 ## Giới thiệu
 
 Thiệp số dành cho học sinh, sinh viên và những người muốn gửi lời cảm ơn đến thầy cô.
